@@ -1,8 +1,8 @@
-# Feature ticket workflow (tlc-spec-lean v2.2.0 full loop)
+# Feature ticket workflow (tlc-spec-lean v3.3.0 full loop)
 {
   "id": "feature",
   "label": "type:feature",
-  "description": "Spec-driven feature work using tlc-spec-lean v2.2.0 (plan -> human approval -> checks -> build -> independent verifier -> PR judge -> merge)",
+  "description": "Spec-driven feature work using tlc-spec-lean v3.3.0 (plan -> human approval -> build -> independent review -> PR judge -> merge)",
   "autonomy": "gated",
   "maxReviewRounds": 3,
   "stages": [
@@ -29,7 +29,6 @@
       "mode": "auto",
       "agent": "builder",
       "skills": ["tlc-spec-lean", "coding-guidelines"],
-      "gate": "python skills/vendor/tlc-spec-lean/scripts/check_proofs.py {feature}",
       "humanApproval": false,
       "next": "verify"
     },
@@ -38,7 +37,6 @@
       "mode": "auto",
       "agent": "verifier",
       "skills": ["tlc-spec-lean"],
-      "gate": "python skills/vendor/tlc-spec-lean/scripts/validate_verification.py {feature}",
       "humanApproval": false,
       "next": "review"
     },

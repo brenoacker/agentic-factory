@@ -36,7 +36,7 @@ const EXPECTED_SKILLS = [
   'tlc-spec-lean',
 ];
 
-test('C1: skills.lock.json pins tlc-spec-lean 2.2.0 and all 23 skills with valid sha256 digests', () => {
+test('C1: skills.lock.json pins tlc-spec-lean 3.3.0 and all 23 skills with valid sha256 digests', () => {
   assert.equal(existsSync(LOCK_PATH), true, 'skills.lock.json must exist');
   const lock = JSON.parse(readFileSync(LOCK_PATH, 'utf8'));
   assert.equal(lock.schemaVersion, 1);
@@ -49,7 +49,7 @@ test('C1: skills.lock.json pins tlc-spec-lean 2.2.0 and all 23 skills with valid
 
   const specLean = lock.skills.find((s) => s.name === 'tlc-spec-lean');
   assert.ok(specLean);
-  assert.equal(specLean.version, '2.2.0');
+  assert.equal(specLean.version, '3.3.0');
   assert.equal(specLean.license, 'CC-BY-4.0');
   assert.equal(specLean.path, 'skills/vendor/tlc-spec-lean');
 
@@ -153,7 +153,7 @@ test('C3: exits 1 naming the skill on sha256 mismatch, missing directory, or ver
   }
 });
 
-test('C4: enforces tlc-spec-lean version >= 2.0.0 (rejects 1.9.0, accepts 2.0.0 and 2.2.0)', () => {
+test('C4: enforces tlc-spec-lean version >= 2.0.0 (rejects 1.9.0, accepts 2.0.0 and 3.3.0)', () => {
   const tmp = mkdirSync(join(tmpdir(), `skills-sync-c4-${Date.now()}`), { recursive: true });
   try {
     const skillDir = join(tmp, 'skills', 'vendor', 'tlc-spec-lean');
@@ -199,8 +199,8 @@ test('C4: enforces tlc-spec-lean version >= 2.0.0 (rejects 1.9.0, accepts 2.0.0 
     const v20 = runForVersion('2.0.0');
     assert.equal(v20.status, 0, v20.stderr);
 
-    const v22 = runForVersion('2.2.0');
-    assert.equal(v22.status, 0, v22.stderr);
+    const v33 = runForVersion('3.3.0');
+    assert.equal(v33.status, 0, v33.stderr);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

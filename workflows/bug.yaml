@@ -1,8 +1,8 @@
-# Bug ticket workflow (reproduce -> regression check -> fix -> verify -> review)
+# Bug ticket workflow (reproduce -> test -> fix -> review)
 {
   "id": "bug",
   "label": "type:bug",
-  "description": "Bug fix workflow: reproduce with codenavi, write regression check in tlc-spec-lean, fix, verify, and review with the-judge",
+  "description": "Bug fix workflow: reproduce with codenavi, build test-first fix in tlc-spec-lean v3.3.0, verify independently, and review with the-judge",
   "autonomy": "gated",
   "maxReviewRounds": 3,
   "stages": [
@@ -20,7 +20,6 @@
       "mode": "auto",
       "agent": "builder",
       "skills": ["tlc-spec-lean", "coding-guidelines", "gh-fix-ci"],
-      "gate": "python skills/vendor/tlc-spec-lean/scripts/check_proofs.py {feature}",
       "humanApproval": false,
       "next": "verify"
     },
@@ -29,7 +28,6 @@
       "mode": "auto",
       "agent": "verifier",
       "skills": ["tlc-spec-lean"],
-      "gate": "python skills/vendor/tlc-spec-lean/scripts/validate_verification.py {feature}",
       "humanApproval": false,
       "next": "review"
     },

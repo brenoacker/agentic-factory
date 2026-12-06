@@ -4,8 +4,8 @@
 
 ## Spec
 
-- Feature folder: `.specs/features/<slug>/` (plan.md · checks.md · verification.md) — or `n/a` for chores
-- Verification verdict: PASS / n/a — verifier was an independent sub-agent
+- Feature folder: `.specs/features/<slug>/` (plan.md · review.md) — or `n/a` for chores
+- Review verdict: PASS / n/a — reviewer was an independent sub-agent
 
 ## Evidence
 <!-- Paste the commands you ran and their summarized output. CI must be green before merge. -->

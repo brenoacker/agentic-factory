@@ -205,10 +205,10 @@
       "name": "tlc-spec-lean",
       "category": "development",
       "source": "vendor",
-      "version": "2.2.0",
+      "version": "3.3.0",
       "license": "CC-BY-4.0",
       "path": "skills/vendor/tlc-spec-lean",
-      "sha256": "865f1a7f8b4c91e41a67a14feabd865623d9685c11eb6c4881adafaabf9535e4"
+      "sha256": "6c76052c79590191c4eecebd2d8f51b1c5806b903cb31d5c1ab0852e363bdab4"
     }
   ]
 }
