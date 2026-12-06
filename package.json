@@ -2,7 +2,7 @@
   "name": "agentic-factory",
   "version": "1.0.0",
   "private": true,
-  "description": "Local, single-operator Agentic Software Factory built on Tech Leads Club skills and tlc-spec-lean v2.2.0",
+  "description": "Local, single-operator Agentic Software Factory built on Tech Leads Club skills and tlc-spec-lean v3.3.0",
   "type": "module",
   "scripts": {
     "validate": "node packages/core/cli.mjs validate",

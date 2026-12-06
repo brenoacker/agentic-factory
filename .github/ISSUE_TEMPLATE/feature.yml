@@ -1,5 +1,5 @@
 name: Feature
-description: New feature in a target repository (feature workflow -> tlc-spec-lean v2.2.0)
+description: New feature in a target repository (feature workflow -> tlc-spec-lean v3.3.0)
 title: "[feature] "
 labels: ["type:feature", "stage:triage"]
 body:

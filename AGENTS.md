@@ -10,7 +10,7 @@ Rules that are not obvious from reading the code. Everything else: read the code
 ## Delivery loop
 
 1. `main` is protected. Every change lands through a PR from a short-lived branch (`feat/<slug>`, `fix/<slug>`, `chore/<slug>`). Never push to `main`, never force-push, never bypass checks.
-2. Features and bugs use `tlc-spec-lean` v2.2.0 in `.specs/features/<slug>/`: `plan.md` → `checks.md` → build → `verification.md`. The verifier must be a fresh sub-agent that did not write the code. Test titles start with their check ID (`C3: ...`).
+2. Features and bugs use `tlc-spec-lean` v3.3.0 in `.specs/features/<slug>/`: `plan.md` → build → `review.md` (`PLAN -> BUILD -> REVIEW`). The reviewer must be a fresh sub-agent that did not write the code.
 3. Done means `npm run verify` is green locally **and** CI is green on the PR. A verification report is invalid if CI on that commit is red. If `main` is red, fixing it comes before any new work.
 4. PR title is a Conventional Commit (it becomes the squash commit). Fill the PR template with the commands you actually ran.
 

@@ -215,7 +215,7 @@ test('C4: Playwright visual and component tests verify KPIs, Runtimes, Circuit B
     await navigateTab(page, 'agents');
     await expect(page.locator('#agents-grid > .card')).toHaveCount(7);
     await expect(page.locator('#skills-table tbody tr')).toHaveCount(23);
-    await expect(page.getByTestId('skill-row-tlc-spec-lean')).toContainText('2.2.0');
+    await expect(page.getByTestId('skill-row-tlc-spec-lean')).toContainText('3.3.0');
     await page.screenshot({ path: join(CAPTURES_DIR, 'agents-skills-tab.png'), fullPage: true });
   } finally {
     await panel.close();
